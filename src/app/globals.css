@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light, warm delivery palette */
+  --bg: #fffdfb;
+  --surface: #ffffff;
+  --ink: #0f172a; /* slate-900 */
+  --muted: #64748b; /* slate-500 */
+  --brand: #ff7a00; /* primary */
+  --brand-600: #ea6f00;
+  --brand-50: #fff3e7;
+  --accent: #ffd166;
+  --success: #16a34a;
+  --ring: #f59e0b; /* amber-500 */
+  --radius: 16px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-50: var(--brand-50);
+  --color-brand-600: var(--brand-600);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-success: var(--success);
+  --color-accent: var(--accent);
+  --radius-lg: var(--radius);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable tokens */
+.card {
+  @apply bg-[var(--surface)] border border-zinc-200 rounded-[calc(var(--radius)-4px)] shadow-sm;
 }
+
+.btn {
+  @apply inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium transition-colors;
+}
+.btn-primary {
+  @apply bg-[var(--brand)] text-white hover:bg-[var(--brand-600)];
+}
+.btn-secondary {
+  @apply bg-[var(--brand-50)] text-[var(--brand)] hover:bg-amber-100;
+}
+.btn-ghost {
+  @apply bg-zinc-100 text-zinc-800 hover:bg-zinc-200;
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="search"] {
+  @apply w-full block rounded-xl border border-zinc-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] bg-white;
+}
+
+/* Micro animations */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up .22s ease-out; }
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.animate-bump { animation: bump .35s ease-out; }

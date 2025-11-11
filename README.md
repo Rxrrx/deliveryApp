@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Demo de interfaz tipo app móvil sin backend, construida con Next.js 16 + Tailwind.
 
-## Getting Started
+## Ejecutar local
 
-First, run the development server:
+- Requisitos: Node 18+ y npm.
+- Comandos:
+  - `npm install` (primera vez o tras clonar)
+  - `npm run dev` y abrir `http://localhost:3000`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Qué incluye
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Marco “teléfono” centrado con notch, header y tab bar.
+- Login simple (`/login`) con sesión en `localStorage`.
+- Inicio con buscador y botón 📍 para ordenar por cercanía usando geolocalización.
+- Perfiles de restaurantes con historia y valores (`/r/[slug]`).
+- Pedidos con timeline de estado y transparencia total (`/orders/[id]`).
+- Tracking con geolocalización y ETA dinámico simulado (`/orders/track/[id]`).
+- Chat directo con restaurante y repartidor (mock) (`/chat/[id]`).
+- Favoritos + recomendaciones básicas.
+- Estado en `localStorage` (favoritos, carrito, datos de perfil, chat).
+- PWA mínimo (manifest) para modo standalone en móviles compatibles.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Despliegue en Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Opción A (GUI):
+- Sube el repo a GitHub/GitLab/Bitbucket.
+- En Vercel, Import Project → selecciona el repo → Framework: Next.js → Deploy.
 
-## Learn More
+Opción B (CLI):
+- `npm i -g vercel`
+- En la carpeta `delivery-pwa`: `vercel` (primera vez) y luego `vercel --prod`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No se requiere base de datos. Todo el estado se guarda en el navegador.
