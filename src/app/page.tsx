@@ -48,7 +48,7 @@ export default function Home() {
   }, [favs]);
 
   return (
-    <div className="px-4 py-3 space-y-5">
+    <div className="px-4 py-3 space-y-5 pb-32">
       <div className="flex items-center gap-2">
         <input
           value={q}
